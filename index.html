@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>GramaShiksha - Digital Learning Platform</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="1795018376123(1).png">
-  <link rel="apple-touch-icon" href="1795018376123(1).png">
+  <link rel="icon" type="image/png" href="1795018376123 (1).png">
+  <link rel="apple-touch-icon" href="1795018376123 (1).png">
   <link rel="manifest" href="manifest.json">
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -145,7 +144,7 @@
         <div class="module-card math">
           <div class="module-icon">🔢</div>
           <h4 class="module-title" id="txtMathTitle">Math Activity</h4>
-          <p class="module-desc" id="txtMathDesc">Fruit counting & multiplication puzzles</p>
+          <p class="module-desc" id="txtMathDesc">10 arithmetic & word puzzles</p>
           <button class="btn btn-sm btn-math" id="btnOpenMath">Start Math Quiz →</button>
         </div>
 
@@ -153,7 +152,7 @@
         <div class="module-card science">
           <div class="module-icon">🌱</div>
           <h4 class="module-title" id="txtSciTitle">General Science</h4>
-          <p class="module-desc" id="txtSciDesc">Sunlight, plants & clean water trivia</p>
+          <p class="module-desc" id="txtSciDesc">10 nature, plants & science MCQs</p>
           <button class="btn btn-sm btn-sci" id="btnOpenSci">Start Science Quiz →</button>
         </div>
 
@@ -161,107 +160,61 @@
         <div class="module-card lang">
           <div class="module-icon">📖</div>
           <h4 class="module-title" id="txtLangTitle">Language Arts</h4>
-          <p class="module-desc" id="txtLangDesc">Kannada to English word matching</p>
+          <p class="module-desc" id="txtLangDesc">10 Kannada to English word matches</p>
           <button class="btn btn-sm btn-lang-mod" id="btnOpenLang">Start Word Match →</button>
         </div>
       </div>
     </section>
 
     <!-- ====================================================== -->
-    <!-- PAGE 4: FRESH MATH QUIZ PAGE                           -->
+    <!-- PAGE 4: FRESH MATH QUIZ PAGE (10 QUESTIONS)            -->
     <!-- ====================================================== -->
     <section id="viewMathQuiz" class="page-view hidden fade-in">
       <div class="card">
         <div class="page-top-bar">
           <button class="btn-back" data-back="viewQuizzes">← Back</button>
-          <span class="quiz-pill">🔢 Math Quiz</span>
+          <span class="quiz-pill">🔢 Math Quiz (10 Qs)</span>
         </div>
         <h2 class="card-heading" id="mathQuizHeading">Numeracy & Arithmetic Quiz</h2>
-        <p class="card-desc">Solve the questions below to earn up to 20 Stars.</p>
+        <p class="card-desc">Solve all 10 questions below (2 Stars each = 20 Stars max).</p>
 
-        <div class="question-box">
-          <p class="question-text" id="mq1Text">Q1: An orchard has 8 mango trees and 7 coconut trees. What is the total count? (8 + 7 = ?)</p>
-          <input type="number" id="ansMath1" class="input-field input-sm" placeholder="Answer">
-          <span id="fbMath1" class="feedback-text"></span>
-        </div>
-
-        <div class="question-box">
-          <p class="question-text" id="mq2Text">Q2: A classroom has 6 desks with 4 students at each desk. Total students? (6 x 4 = ?)</p>
-          <input type="number" id="ansMath2" class="input-field input-sm" placeholder="Answer">
-          <span id="fbMath2" class="feedback-text"></span>
-        </div>
+        <div id="mathQuestionsList"></div>
 
         <button id="btnSubmitMath" class="btn btn-primary btn-full">Submit Math Answers</button>
       </div>
     </section>
 
     <!-- ====================================================== -->
-    <!-- PAGE 5: FRESH SCIENCE QUIZ PAGE                        -->
+    <!-- PAGE 5: FRESH SCIENCE QUIZ PAGE (10 QUESTIONS)         -->
     <!-- ====================================================== -->
     <section id="viewSciQuiz" class="page-view hidden fade-in">
       <div class="card">
         <div class="page-top-bar">
           <button class="btn-back" data-back="viewQuizzes">← Back</button>
-          <span class="quiz-pill">🌱 Science Quiz</span>
+          <span class="quiz-pill">🌱 Science Quiz (10 Qs)</span>
         </div>
         <h2 class="card-heading">General Science & Environment</h2>
-        <p class="card-desc">Choose the correct option for each question to earn up to 20 Stars.</p>
+        <p class="card-desc">Answer all 10 questions below (2 Stars each = 20 Stars max).</p>
 
-        <div class="question-box">
-          <p class="question-text">Q1: Which energy source do green plants use to make food (Photosynthesis)?</p>
-          <div class="radio-options">
-            <label><input type="radio" name="sci1" value="Sunlight"> Sunlight</label>
-            <label><input type="radio" name="sci1" value="Moonlight"> Moonlight</label>
-            <label><input type="radio" name="sci1" value="Electricity"> Electricity</label>
-          </div>
-          <span id="fbSci1" class="feedback-text"></span>
-        </div>
-
-        <div class="question-box">
-          <p class="question-text">Q2: Which gas do humans breathe in to stay alive?</p>
-          <div class="radio-options">
-            <label><input type="radio" name="sci2" value="Carbon Dioxide"> Carbon Dioxide</label>
-            <label><input type="radio" name="sci2" value="Oxygen"> Oxygen</label>
-            <label><input type="radio" name="sci2" value="Nitrogen"> Nitrogen</label>
-          </div>
-          <span id="fbSci2" class="feedback-text"></span>
-        </div>
+        <div id="sciQuestionsList"></div>
 
         <button id="btnSubmitSci" class="btn btn-primary btn-full">Submit Science Answers</button>
       </div>
     </section>
 
     <!-- ====================================================== -->
-    <!-- PAGE 6: FRESH LANGUAGE ARTS QUIZ PAGE                  -->
+    <!-- PAGE 6: FRESH LANGUAGE ARTS QUIZ PAGE (10 QUESTIONS)   -->
     <!-- ====================================================== -->
     <section id="viewLangQuiz" class="page-view hidden fade-in">
       <div class="card">
         <div class="page-top-bar">
           <button class="btn-back" data-back="viewQuizzes">← Back</button>
-          <span class="quiz-pill">📖 Language Quiz</span>
+          <span class="quiz-pill">📖 Language Quiz (10 Qs)</span>
         </div>
         <h2 class="card-heading">Kannada ↔ English Word Match</h2>
-        <p class="card-desc">Match the Kannada word with its correct English meaning.</p>
+        <p class="card-desc">Match all 10 Kannada words to English (2 Stars each = 20 Stars max).</p>
 
-        <div class="question-box">
-          <p class="question-text">Q1: What is the English word for "ನೀರು (Neeru)"?</p>
-          <div class="radio-options">
-            <label><input type="radio" name="lang1" value="Water"> Water</label>
-            <label><input type="radio" name="lang1" value="Fire"> Fire</label>
-            <label><input type="radio" name="lang1" value="Tree"> Tree</label>
-          </div>
-          <span id="fbLang1" class="feedback-text"></span>
-        </div>
-
-        <div class="question-box">
-          <p class="question-text">Q2: What is the English word for "ಪುಸ್ತಕ (Pustaka)"?</p>
-          <div class="radio-options">
-            <label><input type="radio" name="lang2" value="Pen"> Pen</label>
-            <label><input type="radio" name="lang2" value="Book"> Book</label>
-            <label><input type="radio" name="lang2" value="School"> School</label>
-          </div>
-          <span id="fbLang2" class="feedback-text"></span>
-        </div>
+        <div id="langQuestionsList"></div>
 
         <button id="btnSubmitLang" class="btn btn-primary btn-full">Submit Language Answers</button>
       </div>
@@ -350,4 +303,4 @@
 
   <script src="script.js"></script>
 </body>
-  </html>
+</html>
