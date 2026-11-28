@@ -13,6 +13,48 @@ let studentRoster = [
   { usn: "2TG25CS049", name: "Priya M Belavanaki", email: "priya@tce.edu", phone: "9876543213", mascot: "Lion", score: 20, stars: 20, quizzesDone: 1, badge: "Silver Star" }
 ];
 
+// =========================================================================
+// 10 QUESTIONS PER SUBJECT (Math, General Science, Language Arts)
+// =========================================================================
+const mathQuestions = [
+  { q: "Q1: An orchard has 8 mango trees and 7 coconut trees. Total trees? (8 + 7 = ?)", ans: 15 },
+  { q: "Q2: A classroom has 6 desks with 4 students at each desk. Total students? (6 x 4 = ?)", ans: 24 },
+  { q: "Q3: A farmer had 25 sacks of rice and sold 9 sacks. How many are left? (25 - 9 = ?)", ans: 16 },
+  { q: "Q4: Divide 36 pencils equally among 6 students. Pencils per student? (36 ÷ 6 = ?)", ans: 6 },
+  { q: "Q5: A bus carries 18 boys and 14 girls. Total children in the bus? (18 + 14 = ?)", ans: 32 },
+  { q: "Q6: One notebook costs ₹12. What is the cost of 5 notebooks? (12 x 5 = ?)", ans: 60 },
+  { q: "Q7: A water tank holds 50 liters. 17 liters are used. How many liters remain? (50 - 17 = ?)", ans: 33 },
+  { q: "Q8: There are 7 days in a week. How many days are in 4 weeks? (7 x 4 = ?)", ans: 28 },
+  { q: "Q9: A library has 45 Kannada books and 35 English books. Total books? (45 + 35 = ?)", ans: 80 },
+  { q: "Q10: Share 48 laddus equally among 8 friends. Laddus each friend gets? (48 ÷ 8 = ?)", ans: 6 }
+];
+
+const sciQuestions = [
+  { q: "Q1: Which energy source do green plants use to make food (Photosynthesis)?", opts: ["Sunlight", "Moonlight", "Electricity"], ans: "Sunlight" },
+  { q: "Q2: Which gas do humans breathe in to stay alive?", opts: ["Carbon Dioxide", "Oxygen", "Nitrogen"], ans: "Oxygen" },
+  { q: "Q3: Which part of the plant absorbs water from the soil?", opts: ["Leaf", "Flower", "Roots"], ans: "Roots" },
+  { q: "Q4: What is the main source of fresh water on Earth?", opts: ["Rain", "Ocean Salt Water", "Plastic"], ans: "Rain" },
+  { q: "Q5: Which planet is known as the Blue Planet?", opts: ["Mars", "Earth", "Jupiter"], ans: "Earth" },
+  { q: "Q6: How many legs does an insect (like an ant) have?", opts: ["4", "6", "8"], ans: "6" },
+  { q: "Q7: Which vitamin do we get from morning sunlight?", opts: ["Vitamin D", "Vitamin C", "Vitamin A"], ans: "Vitamin D" },
+  { q: "Q8: What state of matter is ice?", opts: ["Liquid", "Gas", "Solid"], ans: "Solid" },
+  { q: "Q9: Which organ pumps blood throughout the human body?", opts: ["Lungs", "Heart", "Stomach"], ans: "Heart" },
+  { q: "Q10: Which gas do plants absorb during photosynthesis?", opts: ["Carbon Dioxide", "Helium", "Neon"], ans: "Carbon Dioxide" }
+];
+
+const langQuestions = [
+  { q: 'Q1: What is the English word for "ನೀರು (Neeru)"?', opts: ["Water", "Fire", "Tree"], ans: "Water" },
+  { q: 'Q2: What is the English word for "ಪುಸ್ತಕ (Pustaka)"?', opts: ["Pen", "Book", "School"], ans: "Book" },
+  { q: 'Q3: What is the English word for "ಶಾಲೆ (Shaale)"?', opts: ["Hospital", "Market", "School"], ans: "School" },
+  { q: 'Q4: What is the English word for "ಮರ (Mara)"?', opts: ["Tree", "River", "Mountain"], ans: "Tree" },
+  { q: 'Q5: What is the English word for "ಸೂರ್ಯ (Surya)"?', opts: ["Moon", "Sun", "Star"], ans: "Sun" },
+  { q: 'Q6: What is the English word for "ಹೂವು (Hoovu)"?', opts: ["Fruit", "Leaf", "Flower"], ans: "Flower" },
+  { q: 'Q7: What is the English word for "ಶಿಕ್ಷಕರು (Shikshakaru)"?', opts: ["Teacher", "Student", "Doctor"], ans: "Teacher" },
+  { q: 'Q8: What is the English word for "ಮನೆ (Mane)"?', opts: ["Road", "House", "Garden"], ans: "House" },
+  { q: 'Q9: What is the English word for "ಆಕಾಶ (Aakaasha)"?', opts: ["Sky", "Earth", "Ocean"], ans: "Sky" },
+  { q: 'Q10: What is the English word for "ಮಿತ್ರ (Mitra)"?', opts: ["Enemy", "Friend", "Brother"], ans: "Friend" }
+];
+
 const dictionary = {
   EN: {
     subtitle: "Offline Rural Learning Hub",
@@ -29,11 +71,11 @@ const dictionary = {
     btnStart: "🚀 Login & Start Learning",
     lblModules: "Learning Activities (ABL)",
     mathTitle: "Math Activity",
-    mathDesc: "Fruit counting & multiplication puzzles",
+    mathDesc: "10 arithmetic & word puzzles",
     sciTitle: "General Science",
-    sciDesc: "Sunlight, plants & clean water trivia",
+    sciDesc: "10 nature, plants & science MCQs",
     langTitle: "Language Arts",
-    langDesc: "Kannada to English word matching",
+    langDesc: "10 Kannada to English word matches",
     navHome: "Home",
     navQuizzes: "Quizzes",
     navProgress: "Progress",
@@ -54,11 +96,11 @@ const dictionary = {
     btnStart: "🚀 ಲಾಗಿನ್ ಮತ್ತು ಕಲಿಕೆ ಪ್ರಾರಂಭಿಸಿ",
     lblModules: "ಚಟುವಟಿಕೆ ಆಧಾರಿತ ಕಲಿಕೆ (ABL)",
     mathTitle: "ಗಣಿತ ಚಟುವಟಿಕೆ",
-    mathDesc: "ಹಣ್ಣಿನ ತೋಟದ ಲೆಕ್ಕ ಮತ್ತು ಗುಣಾಕಾರ ಒಗಟುಗಳು",
+    mathDesc: "10 ಹಣ್ಣಿನ ಲೆಕ್ಕ ಮತ್ತು ಗುಣಾಕಾರ ಒಗಟುಗಳು",
     sciTitle: "ಪರಿಸರ ವಿಜ್ಞಾನ",
-    sciDesc: "ಸಸ್ಯಗಳು, ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ಗಾಳಿಯ ಮಾಹಿತಿ",
+    sciDesc: "10 ಸಸ್ಯಗಳು, ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ವಿಜ್ಞಾನ ಪ್ರಶ್ನೆಗಳು",
     langTitle: "ಭಾಷಾ ಕೌಶಲ್ಯ",
-    langDesc: "ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಪದಗಳ ಹೊಂದಾಣಿಕೆ",
+    langDesc: "10 ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಪದಗಳ ಹೊಂದಾಣಿಕೆ",
     navHome: "ಮುಖಪುಟ",
     navQuizzes: "ರಸಪ್ರಶ್ನೆ",
     navProgress: "ಪ್ರಗತಿ",
@@ -75,7 +117,40 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-// Page Switcher (handles all 8 pages cleanly)
+// Render all 10 questions into each quiz page
+function renderAllQuizzes() {
+  const mathContainer = document.getElementById("mathQuestionsList");
+  mathContainer.innerHTML = mathQuestions.map((item, i) => `
+    <div class="question-box">
+      <p class="question-text">${item.q}</p>
+      <input type="number" id="ansMath${i}" class="input-field input-sm" placeholder="Answer">
+      <span id="fbMath${i}" class="feedback-text"></span>
+    </div>
+  `).join("");
+
+  const sciContainer = document.getElementById("sciQuestionsList");
+  sciContainer.innerHTML = sciQuestions.map((item, i) => `
+    <div class="question-box">
+      <p class="question-text">${item.q}</p>
+      <div class="radio-options">
+        ${item.opts.map(opt => `<label><input type="radio" name="sci${i}" value="${opt}"> ${opt}</label>`).join("")}
+      </div>
+      <span id="fbSci${i}" class="feedback-text"></span>
+    </div>
+  `).join("");
+
+  const langContainer = document.getElementById("langQuestionsList");
+  langContainer.innerHTML = langQuestions.map((item, i) => `
+    <div class="question-box">
+      <p class="question-text">${item.q}</p>
+      <div class="radio-options">
+        ${item.opts.map(opt => `<label><input type="radio" name="lang${i}" value="${opt}"> ${opt}</label>`).join("")}
+      </div>
+      <span id="fbLang${i}" class="feedback-text"></span>
+    </div>
+  `).join("");
+}
+
 function showPage(pageId) {
   document.querySelectorAll(".page-view").forEach(sec => sec.classList.add("hidden"));
   document.getElementById(pageId).classList.remove("hidden");
@@ -87,7 +162,6 @@ function setActiveTab(tabId) {
   document.getElementById(tabId).classList.add("active");
 }
 
-// Language Switcher
 function updateLanguage() {
   const t = isKannada ? dictionary.KN : dictionary.EN;
   document.getElementById("txtSubtitle").innerText = t.subtitle;
@@ -121,7 +195,6 @@ document.getElementById("btnLangToggle").addEventListener("click", () => {
   showToast(isKannada ? "ಕನ್ನಡ ಭಾಷೆ ಆಯ್ಕೆಯಾಗಿದೆ" : "Switched to English");
 });
 
-// Avatar Selector
 const avatarCards = document.querySelectorAll(".avatar-card");
 avatarCards.forEach(card => {
   card.addEventListener("click", () => {
@@ -172,7 +245,6 @@ function updateDashboard() {
   document.getElementById("statCompleted").innerText = `${currentStudent.quizzesDone}/3`;
   document.getElementById("statScore").innerText = `${currentStudent.score}/60`;
 
-  // Update Progress Badges
   document.getElementById("badgeBronze").classList.toggle("unlocked", currentStudent.stars >= 10);
   document.getElementById("badgeSilver").classList.toggle("unlocked", currentStudent.stars >= 20);
   document.getElementById("badgeGold").classList.toggle("unlocked", currentStudent.stars >= 30);
@@ -186,7 +258,6 @@ function calculateBadge() {
   else currentStudent.badge = "Beginner";
 }
 
-// Logout
 document.getElementById("btnLogout").addEventListener("click", () => {
   currentStudent = null;
   formRegister.reset();
@@ -195,7 +266,6 @@ document.getElementById("btnLogout").addEventListener("click", () => {
   showToast("Logged out successfully");
 });
 
-// Quick buttons & Back buttons
 document.getElementById("btnGoQuizzes").addEventListener("click", () => {
   setActiveTab("tabQuizzes");
   showPage("viewQuizzes");
@@ -210,25 +280,25 @@ document.querySelectorAll(".btn-back").forEach(btn => {
   btn.addEventListener("click", () => showPage(btn.dataset.back));
 });
 
-// Open Fresh Quiz Pages
 document.getElementById("btnOpenMath").addEventListener("click", () => showPage("viewMathQuiz"));
 document.getElementById("btnOpenSci").addEventListener("click", () => showPage("viewSciQuiz"));
 document.getElementById("btnOpenLang").addEventListener("click", () => showPage("viewLangQuiz"));
 
-// Page 4: Math Quiz Submission
+// Page 4: Math Quiz Submission (10 Questions x 2 Stars = 20 Stars)
 document.getElementById("btnSubmitMath").addEventListener("click", () => {
-  const a1 = parseInt(document.getElementById("ansMath1").value);
-  const a2 = parseInt(document.getElementById("ansMath2").value);
-  const fb1 = document.getElementById("fbMath1");
-  const fb2 = document.getElementById("fbMath2");
-
   let earned = 0;
-  if (a1 === 15) { fb1.innerText = "✓ Correct! (+10)"; fb1.style.color = "#059669"; earned += 10; }
-  else { fb1.innerText = "✗ Correct Answer: 15"; fb1.style.color = "#e11d48"; }
-
-  if (a2 === 24) { fb2.innerText = "✓ Correct! (+10)"; fb2.style.color = "#059669"; earned += 10; }
-  else { fb2.innerText = "✗ Correct Answer: 24"; fb2.style.color = "#e11d48"; }
-
+  mathQuestions.forEach((item, i) => {
+    const val = parseInt(document.getElementById(`ansMath${i}`).value);
+    const fb = document.getElementById(`fbMath${i}`);
+    if (val === item.ans) {
+      fb.innerText = "✓ Correct! (+2)";
+      fb.style.color = "#059669";
+      earned += 2;
+    } else {
+      fb.innerText = `✗ Correct Answer: ${item.ans}`;
+      fb.style.color = "#e11d48";
+    }
+  });
   if (currentStudent) {
     currentStudent.score = Math.min(60, currentStudent.score + earned);
     currentStudent.stars += earned;
@@ -239,20 +309,21 @@ document.getElementById("btnSubmitMath").addEventListener("click", () => {
   showToast(`Math Quiz done! +${earned} Stars ⭐`);
 });
 
-// Page 5: Science Quiz Submission
+// Page 5: Science Quiz Submission (10 Questions x 2 Stars = 20 Stars)
 document.getElementById("btnSubmitSci").addEventListener("click", () => {
-  const s1 = document.querySelector('input[name="sci1"]:checked')?.value;
-  const s2 = document.querySelector('input[name="sci2"]:checked')?.value;
-  const fb1 = document.getElementById("fbSci1");
-  const fb2 = document.getElementById("fbSci2");
-
   let earned = 0;
-  if (s1 === "Sunlight") { fb1.innerText = "✓ Correct! (+10)"; fb1.style.color = "#059669"; earned += 10; }
-  else { fb1.innerText = "✗ Correct Answer: Sunlight"; fb1.style.color = "#e11d48"; }
-
-  if (s2 === "Oxygen") { fb2.innerText = "✓ Correct! (+10)"; fb2.style.color = "#059669"; earned += 10; }
-  else { fb2.innerText = "✗ Correct Answer: Oxygen"; fb2.style.color = "#e11d48"; }
-
+  sciQuestions.forEach((item, i) => {
+    const val = document.querySelector(`input[name="sci${i}"]:checked`)?.value;
+    const fb = document.getElementById(`fbSci${i}`);
+    if (val === item.ans) {
+      fb.innerText = "✓ Correct! (+2)";
+      fb.style.color = "#059669";
+      earned += 2;
+    } else {
+      fb.innerText = `✗ Correct Answer: ${item.ans}`;
+      fb.style.color = "#e11d48";
+    }
+  });
   if (currentStudent) {
     currentStudent.score = Math.min(60, currentStudent.score + earned);
     currentStudent.stars += earned;
@@ -263,20 +334,21 @@ document.getElementById("btnSubmitSci").addEventListener("click", () => {
   showToast(`Science Quiz done! +${earned} Stars ⭐`);
 });
 
-// Page 6: Language Quiz Submission
+// Page 6: Language Quiz Submission (10 Questions x 2 Stars = 20 Stars)
 document.getElementById("btnSubmitLang").addEventListener("click", () => {
-  const l1 = document.querySelector('input[name="lang1"]:checked')?.value;
-  const l2 = document.querySelector('input[name="lang2"]:checked')?.value;
-  const fb1 = document.getElementById("fbLang1");
-  const fb2 = document.getElementById("fbLang2");
-
   let earned = 0;
-  if (l1 === "Water") { fb1.innerText = "✓ Correct! (+10)"; fb1.style.color = "#059669"; earned += 10; }
-  else { fb1.innerText = "✗ Correct Answer: Water"; fb1.style.color = "#e11d48"; }
-
-  if (l2 === "Book") { fb2.innerText = "✓ Correct! (+10)"; fb2.style.color = "#059669"; earned += 10; }
-  else { fb2.innerText = "✗ Correct Answer: Book"; fb2.style.color = "#e11d48"; }
-
+  langQuestions.forEach((item, i) => {
+    const val = document.querySelector(`input[name="lang${i}"]:checked`)?.value;
+    const fb = document.getElementById(`fbLang${i}`);
+    if (val === item.ans) {
+      fb.innerText = "✓ Correct! (+2)";
+      fb.style.color = "#059669";
+      earned += 2;
+    } else {
+      fb.innerText = `✗ Correct Answer: ${item.ans}`;
+      fb.style.color = "#e11d48";
+    }
+  });
   if (currentStudent) {
     currentStudent.score = Math.min(60, currentStudent.score + earned);
     currentStudent.stars += earned;
@@ -352,8 +424,9 @@ document.getElementById("btnDownloadCsv").addEventListener("click", () => {
 });
 
 // Initialize
+renderAllQuizzes();
 updateLanguage();
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
-}
-
+     }
